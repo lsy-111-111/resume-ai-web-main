@@ -1,9 +1,36 @@
+"use client";
+
+import { useCallback, useMemo, useState } from "react";
 import { CompetitionCard } from "@/components/competitions/CompetitionCard";
+import { CompetitionDetailModal } from "@/components/competitions/CompetitionDetailModal";
 import { ButtonLink } from "@/components/ui/Button";
 import { featuredCompetitions } from "@/content/competitions";
 import { Section } from "@/components/layout/Section";
+import { trackEvent } from "@/lib/analytics/track";
+
+const spotlightCompetitions = featuredCompetitions.slice(0, 6);
 
 export function CompetitionSpotlightSection() {
+  const [selectedCompetitionId, setSelectedCompetitionId] = useState<string | null>(null);
+
+  const selectedCompetition = useMemo(
+    () => spotlightCompetitions.find((competition) => competition.id === selectedCompetitionId) ?? null,
+    [selectedCompetitionId]
+  );
+
+  const openCompetition = useCallback((competitionId: string) => {
+    setSelectedCompetitionId(competitionId);
+    trackEvent("competition_detail_open", { competitionId });
+  }, []);
+
+  const closeCompetition = useCallback(() => {
+    setSelectedCompetitionId(null);
+  }, []);
+
+  const trackSourceClick = useCallback((competitionId: string) => {
+    trackEvent("competition_source_click", { competitionId });
+  }, []);
+
   return (
     <Section className="bg-paper pt-6">
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -18,11 +45,22 @@ export function CompetitionSpotlightSection() {
           查看全部赛事
         </ButtonLink>
       </div>
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {featuredCompetitions.slice(0, 6).map((competition) => (
-          <CompetitionCard competition={competition} key={competition.id} />
+      <div className="mx-auto grid max-w-4xl gap-6">
+        {spotlightCompetitions.map((competition, index) => (
+          <CompetitionCard
+            competition={competition}
+            imagePriority={index === 0}
+            key={competition.id}
+            onOpen={openCompetition}
+            onSourceClick={trackSourceClick}
+          />
         ))}
       </div>
+      <CompetitionDetailModal
+        competition={selectedCompetition}
+        onClose={closeCompetition}
+        onSourceClick={trackSourceClick}
+      />
     </Section>
   );
 }

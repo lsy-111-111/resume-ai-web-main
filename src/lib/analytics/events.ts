@@ -10,7 +10,9 @@ export const analyticsEvents: Record<AnalyticsEventName, AnalyticsEventName> = {
   ai_rewrite_used: "ai_rewrite_used",
   template_selected: "template_selected",
   pdf_export_completed: "pdf_export_completed",
-  version_created: "version_created"
+  version_created: "version_created",
+  competition_detail_open: "competition_detail_open",
+  competition_source_click: "competition_source_click"
 };
 
 const eventNames = new Set<AnalyticsEventName>(Object.values(analyticsEvents));
@@ -26,7 +28,9 @@ const payloadKeysByEvent: Record<AnalyticsEventName, readonly string[]> = {
   ai_rewrite_used: [...basePayloadKeys, "sectionType", "targetJob", "success"],
   template_selected: [...basePayloadKeys, "templateId"],
   pdf_export_completed: [...basePayloadKeys, "templateId", "duration", "pageCount"],
-  version_created: [...basePayloadKeys, "targetJob", "sourceVersion"]
+  version_created: [...basePayloadKeys, "targetJob", "sourceVersion"],
+  competition_detail_open: [...basePayloadKeys, "competitionId"],
+  competition_source_click: [...basePayloadKeys, "competitionId"]
 };
 
 const forbiddenPayloadKeys = new Set([

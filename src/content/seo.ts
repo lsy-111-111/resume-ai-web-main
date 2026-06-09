@@ -27,8 +27,8 @@ export const seo = {
       index: true
     },
     resources: {
-      title: "大学生竞赛资源库｜策划书、PPT答辩、商业计划书模板",
-      description: "按备赛阶段查找竞赛资料、项目计划书、商业计划书、PPT 答辩模板、案例拆解和工具包。",
+      title: "大学生竞赛成果图库｜获奖证书与项目图片展示",
+      description: "集中展示项目里的竞赛证书、获奖图片和成果图片，方便浏览、核对和展示。",
       canonical: "/resources",
       index: true
     },

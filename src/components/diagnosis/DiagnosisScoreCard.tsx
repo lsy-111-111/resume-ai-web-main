@@ -11,12 +11,22 @@ type DiagnosisScoreCardProps = {
   model?: string;
 };
 
+function getModelDisplayName(model?: string) {
+  if (!model) {
+    return "AI";
+  }
+
+  return model.toLowerCase() === "deepseek-v4-pro" ? "文远模型" : model;
+}
+
 export function DiagnosisScoreCard({ scores, model }: DiagnosisScoreCardProps) {
+  const modelDisplayName = getModelDisplayName(model);
+
   return (
     <section className="rounded-card border border-brand-100 bg-white p-5 shadow-soft" data-testid="diagnosis-score-card">
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="text-sm font-semibold text-brand-700">{model ? `${model} 诊断结果` : "AI 诊断结果"}</p>
+          <p className="text-sm font-semibold text-brand-700">{modelDisplayName} 诊断结果</p>
           <h2 className="mt-2 text-4xl font-bold text-slate-950">{scores.overall} 分</h2>
           <p className="mt-2 text-sm text-slate-500">分数来自本次流式诊断，同步参考下方诊断报告。</p>
         </div>

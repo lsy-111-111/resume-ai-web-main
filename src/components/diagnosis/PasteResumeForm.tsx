@@ -365,7 +365,7 @@ export function PasteResumeForm() {
           {status === "idle" ? (
             <section className="rounded-card border border-dashed border-slate-300 bg-white p-6 text-center shadow-soft">
               <h2 className="text-lg font-bold text-slate-950">诊断结果会显示在这里</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">上传旧简历并选择目标岗位后，DeepSeek 会实时生成分数和诊断报告。</p>
+              <p className="mt-2 text-sm leading-6 text-slate-500">上传旧简历并选择目标岗位后，文远模型会实时生成分数和诊断报告。</p>
             </section>
           ) : null}
 

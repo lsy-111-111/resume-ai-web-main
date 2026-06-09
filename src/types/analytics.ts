@@ -8,7 +8,9 @@ export type AnalyticsEventName =
   | "ai_rewrite_used"
   | "template_selected"
   | "pdf_export_completed"
-  | "version_created";
+  | "version_created"
+  | "competition_detail_open"
+  | "competition_source_click";
 
 export type AnalyticsPayloadValue = string | number | boolean | null;
 
@@ -32,7 +34,8 @@ export type AnalyticsPayload = Partial<
     | "pageCount"
     | "method"
     | "trigger"
-    | "sourceVersion",
+    | "sourceVersion"
+    | "competitionId",
     AnalyticsPayloadValue
   >
 >;

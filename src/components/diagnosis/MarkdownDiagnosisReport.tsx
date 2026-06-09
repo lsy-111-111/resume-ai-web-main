@@ -142,7 +142,7 @@ export function MarkdownDiagnosisReport({ markdown, isStreaming }: MarkdownDiagn
         <h2 className="text-lg font-bold text-slate-950">简历诊断报告</h2>
         {isStreaming ? <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">生成中</span> : null}
       </div>
-      <div className="mt-2 min-h-72">{markdown ? renderMarkdown(markdown) : <p className="mt-4 text-sm text-slate-500">DeepSeek 正在生成诊断报告...</p>}</div>
+      <div className="mt-2 min-h-72">{markdown ? renderMarkdown(markdown) : <p className="mt-4 text-sm text-slate-500">文远模型正在生成诊断报告...</p>}</div>
     </section>
   );
 }
